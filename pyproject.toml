@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "rosen_style"
 description = "Readable, accessible Matplotlib styles for research papers and presentations."
 version = "0.0.3"
 readme = "README.md"
-license = { text = "BSD-3" }
+license = "BSD-3-Clause"
+license-files = ["LICENSE.md"]
 authors = [{ name = "Andrew S. Rosen", email = "asrosen@princeton.edu" }]
 keywords = [
     "matplotlib",
@@ -25,7 +26,6 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
-    "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering",
     "Operating System :: Microsoft :: Windows",
     "Operating System :: Unix",
