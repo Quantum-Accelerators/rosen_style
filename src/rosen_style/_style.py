@@ -1,9 +1,9 @@
-"""Matplotlib styles for papers and presentations."""
+"""A Matplotlib style for research figures in papers and presentations."""
 
 from __future__ import annotations
 
 from contextlib import contextmanager
-from typing import TYPE_CHECKING, Any, Literal, cast
+from typing import TYPE_CHECKING, Any, cast
 
 import matplotlib as mpl
 from cycler import cycler
@@ -11,11 +11,10 @@ from cycler import cycler
 if TYPE_CHECKING:
     from collections.abc import Generator
 
-StyleName = Literal["paper", "presentation"]
 _GOLDEN_RATIO = (1 + 5**0.5) / 2
 COLOR_CYCLE = ("#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9")
 
-_COMMON: dict[str, object] = {
+_STYLE: dict[str, object] = {
     "axes.axisbelow": True,
     "axes.edgecolor": "#333333",
     "axes.facecolor": "white",
@@ -26,7 +25,8 @@ _COMMON: dict[str, object] = {
     "axes.spines.top": False,
     "axes.titlelocation": "left",
     "figure.autolayout": False,
-    "figure.dpi": 600,
+    # On-screen and notebook display only; saved files use savefig.dpi below.
+    "figure.dpi": 150,
     "figure.facecolor": "white",
     "figure.constrained_layout.use": True,
     "font.family": "sans-serif",
@@ -50,13 +50,10 @@ _COMMON: dict[str, object] = {
     "xtick.direction": "out",
     "ytick.color": "#333333",
     "ytick.direction": "out",
-}
-_PAPER: dict[str, object] = {
     "axes.labelpad": 4,
     "axes.labelsize": 10,
     "axes.linewidth": 0.8,
     "axes.titlesize": 12,
-    "figure.figsize": (3.25, 3.25 / _GOLDEN_RATIO),
     "font.size": 10,
     "legend.fontsize": 9,
     "lines.linewidth": 1.4,
@@ -76,27 +73,6 @@ _PAPER: dict[str, object] = {
     "ytick.minor.width": 0.5,
     "ytick.minor.visible": True,
 }
-_PRESENTATION: dict[str, object] = {
-    "axes.labelpad": 8,
-    "axes.labelsize": 22,
-    "axes.linewidth": 1.4,
-    "axes.titlesize": 26,
-    "figure.figsize": (12.0, 6.75),
-    "font.size": 20,
-    "legend.fontsize": 18,
-    "lines.linewidth": 3.0,
-    "lines.markersize": 9,
-    "xtick.labelsize": 18,
-    "xtick.major.pad": 6,
-    "xtick.major.size": 7,
-    "xtick.major.width": 1.4,
-    "xtick.minor.visible": False,
-    "ytick.labelsize": 18,
-    "ytick.major.pad": 6,
-    "ytick.major.size": 7,
-    "ytick.major.width": 1.4,
-    "ytick.minor.visible": False,
-}
 
 
 def paper_size(*, wide: bool = False, square: bool = False) -> tuple[float, float]:
@@ -105,23 +81,15 @@ def paper_size(*, wide: bool = False, square: bool = False) -> tuple[float, floa
     return width, width if square else width / _GOLDEN_RATIO
 
 
-def settings(
-    name: StyleName = "paper", *, wide: bool = False, square: bool = False
-) -> mpl.RcParams:
+def settings(*, wide: bool = False, square: bool = False) -> mpl.RcParams:
     """Return style rcParams without modifying global Matplotlib state.
 
-    wide selects a 7-inch paper canvas; presentation canvases are already wide
-    and are unaffected. square makes the height equal to the selected width.
+    wide selects a 7-inch canvas instead of 3.25 inches; square makes the
+    height equal to the width. The same style serves papers and slides: place
+    the figure on a slide and scale it, since text, lines, and markers scale
+    together.
     """
-    if name not in ("paper", "presentation"):
-        msg = f"Unknown style {name!r}; expected 'paper' or 'presentation'"
-        raise ValueError(msg)
-    values = {**_COMMON, **(_PAPER if name == "paper" else _PRESENTATION)}
-    if name == "paper":
-        values["figure.figsize"] = paper_size(wide=wide, square=square)
-    elif square:
-        width = cast("tuple[float, float]", values["figure.figsize"])[0]
-        values["figure.figsize"] = (width, width)
+    values = {**_STYLE, "figure.figsize": paper_size(wide=wide, square=square)}
     params = mpl.RcParams()
     # Matplotlib validates every key and value at runtime. Its private RcKeyType
     # is intentionally narrower than ``str``, so a cast is needed at this typed
@@ -130,15 +98,13 @@ def settings(
     return params
 
 
-def use(name: StyleName = "paper", *, wide: bool = False, square: bool = False) -> None:
-    """Apply a style globally."""
-    mpl.rcParams.update(settings(name, wide=wide, square=square))
+def use(*, wide: bool = False, square: bool = False) -> None:
+    """Apply the style globally."""
+    mpl.rcParams.update(settings(wide=wide, square=square))
 
 
 @contextmanager
-def context(
-    name: StyleName = "paper", *, wide: bool = False, square: bool = False
-) -> Generator[None, None, None]:
-    """Temporarily apply a style."""
-    with mpl.rc_context(settings(name, wide=wide, square=square)):
+def context(*, wide: bool = False, square: bool = False) -> Generator[None, None, None]:
+    """Temporarily apply the style."""
+    with mpl.rc_context(settings(wide=wide, square=square)):
         yield
