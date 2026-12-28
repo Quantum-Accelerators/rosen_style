@@ -16,10 +16,10 @@ import rosen_style
 OUTPUT = Path(__file__).parent
 
 
-def build(name: str) -> None:
+def build() -> None:
     rng = np.random.default_rng(7)
     x = np.linspace(0, 2 * np.pi, 120)
-    with rosen_style.context(name):
+    with rosen_style.context():
         # Line plot with redundant color, marker, and label encodings.
         figure, axes = plt.subplots()
         for phase, label, marker in zip(
@@ -35,11 +35,11 @@ def build(name: str) -> None:
         lower, upper = axes.get_ylim()
         axes.set_ylim(lower, upper + 0.5 * (upper - lower))
         axes.legend(loc="upper left")
-        figure.savefig(OUTPUT / f"{name}.png")
+        figure.savefig(OUTPUT / "paper.png")
         plt.close(figure)
 
         # Parity plot with identical limits and scale on both axes.
-        with rosen_style.context(name, square=True):
+        with rosen_style.context(square=True):
             figure, axes = plt.subplots()
             for bias, noise, label, marker in zip(
                 (0.0, 0.12, -0.12),
@@ -61,15 +61,15 @@ def build(name: str) -> None:
                 aspect="equal",
             )
             axes.legend(loc="upper left")
-            figure.savefig(OUTPUT / f"{name}_scatter.png")
+            figure.savefig(OUTPUT / "paper_scatter.png")
             plt.close(figure)
 
         # Square heatmap using the default perceptually uniform sequential colormap.
-        with rosen_style.context(name, square=True):
+        with rosen_style.context(square=True):
             figure, axes = plt.subplots()
             # The colorbar takes some width, so trim the height until the square
-            # image fills the canvas. The width stays exactly column/slide wide.
-            figure.set_figheight(2.6 if name == "paper" else 10.25)
+            # image fills the canvas. The width stays exactly one column wide.
+            figure.set_figheight(2.6)
             xx, yy = np.meshgrid(np.linspace(-2, 2, 100), np.linspace(-2, 2, 80))
             field = np.exp(-(xx**2 + yy**2)) + 0.5 * np.exp(
                 -((xx - 1.1) ** 2 + (yy + 0.8) ** 2) / 0.25
@@ -87,11 +87,10 @@ def build(name: str) -> None:
             )
             colorbar = figure.colorbar(image, ax=axes, shrink=0.6, aspect=30)
             colorbar.set_label("Intensity (a.u.)")
-            figure.savefig(OUTPUT / f"{name}_heatmap.png")
+            figure.savefig(OUTPUT / "paper_heatmap.png")
             plt.close(figure)
 
 
 if __name__ == "__main__":
-    build("paper")
-    build("presentation")
+    build()
     build_subpanels()

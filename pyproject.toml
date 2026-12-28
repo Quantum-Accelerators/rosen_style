@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rosen_style"
-description = "Readable, accessible Matplotlib styles for research papers and presentations."
+description = "A readable, accessible Matplotlib style for research papers and presentations."
 version = "0.0.3"
 readme = "README.md"
 license = "BSD-3-Clause"
