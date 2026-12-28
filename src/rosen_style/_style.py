@@ -26,7 +26,8 @@ _COMMON: dict[str, object] = {
     "axes.spines.top": False,
     "axes.titlelocation": "left",
     "figure.autolayout": False,
-    "figure.dpi": 600,
+    # On-screen and notebook display only; saved files use savefig.dpi below.
+    "figure.dpi": 150,
     "figure.facecolor": "white",
     "figure.constrained_layout.use": True,
     "font.family": "sans-serif",
