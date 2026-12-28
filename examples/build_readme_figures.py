@@ -67,6 +67,9 @@ def build(name: str) -> None:
         # Square heatmap using the default perceptually uniform sequential colormap.
         with rosen_style.context(name, square=True):
             figure, axes = plt.subplots()
+            # The colorbar takes some width, so trim the height until the square
+            # image fills the canvas. The width stays exactly column/slide wide.
+            figure.set_figheight(2.6 if name == "paper" else 10.25)
             xx, yy = np.meshgrid(np.linspace(-2, 2, 100), np.linspace(-2, 2, 80))
             field = np.exp(-(xx**2 + yy**2)) + 0.5 * np.exp(
                 -((xx - 1.1) ** 2 + (yy + 0.8) ** 2) / 0.25
@@ -75,14 +78,16 @@ def build(name: str) -> None:
             image = axes.imshow(
                 field, extent=(-2, 2, -2, 2), origin="lower", aspect="equal"
             )
-            axes.set(xlabel=r"Position $x$", ylabel=r"Position $y$")
+            # Fixed ticks keep tick-label widths stable while the layout is computed.
+            axes.set(
+                xlabel=r"Position $x$ (nm)",
+                ylabel=r"Position $y$ (nm)",
+                xticks=np.arange(-2, 3),
+                yticks=np.arange(-2, 3),
+            )
             colorbar = figure.colorbar(image, ax=axes, shrink=0.6, aspect=30)
             colorbar.set_label("Intensity (a.u.)")
-            figure.savefig(
-                OUTPUT / f"{name}_heatmap.png",
-                bbox_inches="tight",
-                pad_inches=0.05,
-            )
+            figure.savefig(OUTPUT / f"{name}_heatmap.png")
             plt.close(figure)
 
 
