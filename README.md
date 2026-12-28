@@ -46,7 +46,7 @@ Pass `square=True` for equal figure width and height, which is useful for parity
 
 Outside the `with` block, Matplotlib's previous settings are restored.
 
-There is one style for papers and presentations. For a slide, make the figure as usual and scale it there: text, lines, and markers scale together. A `wide=True` figure stretched across a 16:9 slide shows its text at about 19 pt, and a single-column figure across half a slide at about 20 pt. Use the PDF or SVG (or the 600 DPI PNG) so the figure stays sharp when enlarged.
+There is one style for papers and presentations. For a slide, make the figure as usual and enlarge it there: text, lines, and markers scale together. Single-column figures work best: in the content area of a standard 16:9 title-and-content slide (about 11.5 × 4.8 inches), a single-column figure shows its text at about 24 pt, and in one half of a two-column slide at about 17 pt. A `wide=True` figure is limited by the slide's height and would show its text at only about 11 pt there, so for a multi-panel slide give it a shorter height (`fig.set_figheight(3)` gives about 16 pt) or split the panels across slides. Use the PDF or SVG (or the 600 DPI PNG) so the figure stays sharp when enlarged.
 
 The defaults save at 600 DPI (figures display at 150 DPI on screen, so notebooks stay light), use a color-vision-friendly categorical cycle, the perceptually uniform `plasma` image colormap, readable labels, white saved backgrounds, no grid lines, and minor ticks. Figure titles are intentionally left to captions or surrounding presentation content. Pair color with markers, line styles, or direct labels when it carries meaning.
 
