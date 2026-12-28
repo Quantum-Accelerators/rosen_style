@@ -14,6 +14,7 @@ with rosen_style.context("paper"):
 ```
 
 Install with `pip install git+https://github.com/Quantum-Accelerators/rosen_style.git`.
-Use `"presentation"` for slides or `columns=2` for a double-column paper figure.
+Use `"presentation"` for slides, `wide=True` for a 7-inch-wide paper figure, or
+`square=True` for parity plots and heatmaps.
 The context manager restores your previous Matplotlib settings on exit.
 
